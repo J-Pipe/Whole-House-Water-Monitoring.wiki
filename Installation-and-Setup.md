@@ -46,7 +46,7 @@ The esp config also exposes two services to Home Assistant. One called "esphome.
 
 For calculating the current running cost of your water bill and days left in cycle, reference the template sensors I created in the Home Assistant yaml. You will need to update them to work for your specific billing rates. You should be able to find all that info on your cities website.
 
-For Node Red automations, I am including two of my flows that you can reference in the [Node Red directory](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Node Red/flows.yaml)
-[[https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Images/NodeRedFlow.jpg]]
+For Node Red automations, I am including two of my flows that you can reference in the [Node Red directory](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/flow.json)
+[[https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Images/Capture.JPG]]
 
 One thing to note is that after I installed my meter it was sometimes detecting a slow flow when no water was running. This was because of all the air that was in my water lines. So this might happen till you get all the air out. Maybe after a day or so.
