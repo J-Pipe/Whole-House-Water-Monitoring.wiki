@@ -40,9 +40,13 @@ I installed a [brush plate](https://www.amazon.com/gp/product/B07W5QX8V8/ref=ppx
 I'm not going to get into setting up ESPHome here. [Read the documentation](https://esphome.io/guides/getting_started_hassio.html) to learn how to flash ESPHome and get it discovered in Home Assistant. I do recommend naming your esp "water_flow" when integrating it with Home Assistant so that there are minimal changes you need to make to my code.
 ESPHome has a pulse counter component, but I could not get it work properly, so I created my own custom Water Flow component. Copy the [water_flow.yaml code](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/water_flow.yaml) to the esp configuration and the [water_flow.h file](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/water_flow.h) to the \esphome\YOUR_WATER_FLOW_ESP\src\ directory. Compile and upload the config and this will expose a "Total Gallons Used" sensor, a "Water Flow Rate" sensor, and a "Water Running" sensor. Hopefully these will now update when water is running in your house.
 
-## Extras
+## Extras Notes
 The esp config also exposes two services to Home Assistant. One called "esphome.water_flow_set_gallons_used" with "gallons" as the data. It can be used to change the "total_gallons_used" value that the sensor is outputting. This is useful if you want to reset the gallons count back to zero at the start of your billing period. The other service is called "esphome.water_flow_power_cycle_restore." This should be used to restore the "total_gallons_used" if the ESP ever loses power. You should setup an automation to trigger when the "sensor.total_gallons_used" is "unknown" and call the "esphome.water_flow_power_cycle_restore" service. Maybe someone who is smarter than me can figure out how to reset the variable in an on_boot automation on the ESP. I could not find a clean way to do it.
+
+
 For calculating the current running cost of your water bill and days left in cycle, reference the template sensors I created in the Home Assistant yaml. You will need to update them to work for your specific billing rates. You should be able to find all that info on your cities website.
-One thing to note is that after I installed my meter it was sometimes detecting a slow flow when no water was running. This was because of all the air that was in my water lines. So this might happen till you get all the air out. Maybe after a day or so.
+
 For Node Red automations, I am including two of my flows that you can reference in the [Node Red directory](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Node Red/flows.yaml)
 [[https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Images/NodeRedFlow.jpg]]
+
+One thing to note is that after I installed my meter it was sometimes detecting a slow flow when no water was running. This was because of all the air that was in my water lines. So this might happen till you get all the air out. Maybe after a day or so.
