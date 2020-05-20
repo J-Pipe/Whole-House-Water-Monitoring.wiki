@@ -44,9 +44,9 @@ ESPHome has a pulse counter component, but I could not get it work properly, so 
 The esp config also exposes two services to Home Assistant. One called "esphome.water_flow_set_gallons_used" with "gallons" as the data. It can be used to change the "total_gallons_used" value that the sensor is outputting. This is useful if you want to reset the gallons count back to zero at the start of your billing period. The other service is called "esphome.water_flow_power_cycle_restore." This should be used to restore the "total_gallons_used" if the ESP ever loses power. You should setup an automation to trigger when the "sensor.total_gallons_used" is "unknown" and call the "esphome.water_flow_power_cycle_restore" service. Maybe someone who is smarter than me can figure out how to reset the variable in an on_boot automation on the ESP. I could not find a clean way to do it.
 
 
-For calculating the current running cost of your water bill and days left in cycle, reference the template sensors I created in the Home Assistant yaml. You will need to update them to work for your specific billing rates. You should be able to find all that info on your cities website.
+For calculating the current running cost of your water bill and days left in cycle, reference the [template sensors](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/sensor.yaml) I created in the Home Assistant yaml. You will need to update them to work for your specific billing rates. You should be able to find all that info on your cities website.
 
-For Node Red automations, I am including two of my flows that you can reference in the [Node Red directory](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/flow.json)
+For Node Red automations, I am including two of my flows that you can reference in the [flow.json file](https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Code/Flow.json)
 [[https://github.com/J-Pipe/Whole-House-Water-Monitoring/blob/master/Images/Capture.JPG]]
 
 One thing to note is that after I installed my meter it was sometimes detecting a slow flow when no water was running. This was because of all the air that was in my water lines. So this might happen till you get all the air out. Maybe after a day or so.
